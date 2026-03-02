@@ -73,3 +73,16 @@ class itembiblioteca:
         pass
 
     # criando a herança para herdar o comportamento da superclassee o polimorfismo para detlhe de cada item 
+
+    class livro(itembiblioteca):
+        def __init__(self, codigo, titulo, ano, autor, num_paginas):
+            super().__init__(codigo, titulo, ano)
+            self.__autor = autor
+            self.__num_paginas = num_paginas 
+
+        def exibir_detalhes(self):
+        status = "Disponível" if self.esta_disponivel() else "Emprestado"
+        print(f"\n--- detalhes do livro  ---")
+        print(f"Título: {self.get_titulo()}")
+        print(f"Autor: {self.__autor} | Páginas: {self.__num_paginas}")
+        print(f"Ano: {self.get_ano()} | Status: {status}")
