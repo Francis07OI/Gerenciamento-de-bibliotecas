@@ -29,3 +29,47 @@ class itembibliotea:
 
     def esta_disponivel(self):
         return self.__disponivel
+    
+ 
+#criando as superclasses itembiblioteca
+
+class itembiblioteca:
+    def __init__(self, codigo, titulo, ano):
+        self.__codigo = codigo 
+        self.__set_titulo(titulo)
+        self.__disponivel = True
+
+    def __set__titulo(self, valor):
+        if not valor.strip():
+            raise ValueError("o titulo não pode ser vazio.")
+        self.__titulo = valor 
+
+    def __set_ano(self, valor):
+        if valor <= 0:
+            raise ValueError("O ano deve ser maior que zero.")
+        self.__ano = valor
+
+    def get_titulo(self):
+        return self.__titulo
+
+    def get_ano(self):
+        return self.__ano
+
+    def esta_disponivel(self):
+        return self.__disponivel
+
+    def emprestar(self):
+        if self.__disponivel:
+            self.__disponivel = False
+            print(f"Sucesso: '{self.__titulo}' emprestado.")
+        else:
+            print(f"Erro: '{self.__titulo}' já está ocupado.")
+
+    def devolver(self):
+        self.__disponivel = True
+        print(f"Sucesso: '{self.__titulo}' devolvido.")
+
+    def exibir_detalhes(self):
+        pass
+
+    # criando a herança para herdar o comportamento da superclassee o polimorfismo para detlhe de cada item 
